@@ -1,0 +1,11 @@
+{
+  "sequence": "PETS09-S2L1",
+  "first_frame": 1,
+  "last_frame": 179,
+  "fps": 7,
+  "source_zip": "https://motchallenge.net/data/2DMOT2015.zip",
+  "sha256": {
+    "reference.y4m": "07fa3d3bbc4c0598fdaa776019f20fb2ea0c2bc7bbd0fe7c8770150ce0a5343d",
+    "gt.txt": "fa73cc2d419722f3e33f194df3f56a3f5818aeca79700c2441709fb37cb5656c"
+  }
+}

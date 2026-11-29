@@ -1,0 +1,30 @@
+{
+  "target_bytes": 347647,
+  "selected_crf": 38.0,
+  "trials": [
+    {
+      "crf": 36.0,
+      "packet_bytes": 388517
+    },
+    {
+      "crf": 37.0,
+      "packet_bytes": 367905
+    },
+    {
+      "crf": 37.5,
+      "packet_bytes": 359782
+    },
+    {
+      "crf": 37.75,
+      "packet_bytes": 354024
+    },
+    {
+      "crf": 38.0,
+      "packet_bytes": 346071
+    },
+    {
+      "crf": 40.0,
+      "packet_bytes": 310095
+    }
+  ]
+}

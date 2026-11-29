@@ -1,0 +1,11 @@
+{
+  "sequence": "TUD-Stadtmitte",
+  "first_frame": 1,
+  "last_frame": 179,
+  "fps": 25,
+  "source_zip": "https://motchallenge.net/data/2DMOT2015.zip",
+  "sha256": {
+    "reference.y4m": "4ec1c84205f5e1a9578cb8155afda3de8f19dc37e0f16eae2e5f028ce5672c94",
+    "gt.txt": "009b3ef8df68c963fd8104350083fd6bc9798b6b435858b99dbd1385cfbde873"
+  }
+}

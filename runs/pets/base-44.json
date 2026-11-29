@@ -1,0 +1,10 @@
+{
+  "target_bytes": 292503,
+  "selected_crf": 44.0,
+  "trials": [
+    {
+      "crf": 44.0,
+      "packet_bytes": 292503
+    }
+  ]
+}
