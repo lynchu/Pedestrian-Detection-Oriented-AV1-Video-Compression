@@ -8,7 +8,7 @@ import subprocess
 from encode import ROOT, MODES, LEVELS
 
 def measure(clip):
-    folder = ROOT/"runs"/clip
+    folder = ROOT/"results"/"schedules"/"runs"/clip
     ref = ROOT/"inputs"/clip/"reference.y4m"
     gt = ROOT/"inputs"/clip/"gt.txt"
     paths = [folder/f"{mode}-{level}.ivf" for level in LEVELS for mode in MODES]
@@ -28,7 +28,7 @@ def measure(clip):
 
 if __name__ == "__main__":
     rows = [r for c in ("tud","pets") for r in measure(c)]
-    dest = ROOT/"results"/"codec.csv"
+    dest = ROOT/"results"/"schedules"/"codec.csv"
     dest.parent.mkdir(exist_ok=True)
     with dest.open("w",newline="") as stream:
         writer=csv.DictWriter(stream,fieldnames=list(rows[0]))

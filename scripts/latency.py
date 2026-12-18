@@ -18,7 +18,7 @@ import time
 import numpy as np
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT))
+sys.path.insert(0, str(ROOT / "pipeline"))
 from detector import Detector, Scheduler, grid_for
 
 
@@ -116,8 +116,8 @@ def write_table(path, header, rows):
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--source", type=Path, default=ROOT/"inputs/tud/reference.y4m")
-    p.add_argument("--runs", type=Path, default=ROOT/"runs/tud")
-    p.add_argument("--out", type=Path, default=ROOT/"results/latency")
+    p.add_argument("--runs", type=Path, default=ROOT/"results/schedules/runs/tud")
+    p.add_argument("--out", type=Path, default=ROOT/"results/schedules/latency")
     p.add_argument("--frames", type=int, default=179)
     p.add_argument("--repeats", type=int, default=3)
     p.add_argument("--modes", nargs="+", choices=["base", "full", "fixed4", "adaptive"],

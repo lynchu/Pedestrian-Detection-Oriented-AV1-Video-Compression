@@ -1,0 +1,10 @@
+{
+  "sequence": "ETH-Sunnyday",
+  "first_frame": 1,
+  "last_frame": 179,
+  "fps": 14,
+  "source_zip": "https://motchallenge.net/data/2DMOT2015.zip",
+  "sha256": {
+    "gt.txt": "6834152ed80ca71251668e3a8e216f9be2aee1fd2015dcaf6890697f324f652c"
+  }
+}

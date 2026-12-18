@@ -14,7 +14,7 @@ ROOT = Path(__file__).resolve().parents[1]
 
 def measure(clip, mode):
     ref = ROOT/"inputs"/clip
-    run = ROOT/"runs"/clip
+    run = ROOT/"results"/"schedules"/"runs"/clip
     w,h,n,_ = probe(ref/"reference.y4m")
     gt = read_boxes(ref/"gt.txt",n,w,h)
     lines = (run/f"{mode}.map").read_text().splitlines()
@@ -46,5 +46,5 @@ def measure(clip, mode):
 
 if __name__ == "__main__":
     rows = [measure(c,m) for c in ("tud","pets") for m in ("full","fixed4","adaptive")]
-    with (ROOT/"results/coverage.csv").open("w",newline="") as f:
+    with (ROOT/"results/schedules/coverage.csv").open("w",newline="") as f:
         writer = csv.DictWriter(f,fieldnames=rows[0]); writer.writeheader(); writer.writerows(rows)

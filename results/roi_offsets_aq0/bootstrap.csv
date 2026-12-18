@@ -1,0 +1,2 @@
+experiment,clip,family,anchor,bd_ap50_pp,ci95_lo,ci95_hi,p_positive,block,reps
+roi_offsets_aq0,pets,adaptive fg-24 bg+16 aq0,base aq0,-0.17385409499545348,-0.966161042983922,0.775960804031765,0.376,15,500

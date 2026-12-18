@@ -1,9 +1,24 @@
 .DS_Store
 __pycache__/
 *.py[cod]
-.venv/
 .env
 .env.*
-/inputs/*/reference.y4m
-/models/*.onnx
 *.part
+
+# Local toolchain and Python environment (see environment.yml)
+.venv/
+.tools/
+
+# Dataset: MOT15 frames and annotations are rebuilt by scripts/prepare_inputs.py
+# (only inputs/<clip>/source.json, with the SHA-256 of each file, is tracked)
+/inputs/*/*
+!/inputs/*/source.json
+
+# Model weights (downloaded and verified by scripts/check_assets.py)
+/models/*.onnx
+
+# Experiment cache: encodes, decoded detections, ROI maps, blurred Y4M, logs (several GB)
+/work/
+
+# Word lock files
+~$*

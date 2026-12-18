@@ -12,7 +12,12 @@ from zipfile import ZipFile
 
 ROOT = Path(__file__).resolve().parents[1]
 URL = "https://motchallenge.net/data/2DMOT2015.zip"
-CLIPS = {"tud": ("TUD-Stadtmitte", 25, 179), "pets": ("PETS09-S2L1", 7, 179)}
+CLIPS = {"tud": ("TUD-Stadtmitte", 25, 179), "pets": ("PETS09-S2L1", 7, 179),
+         # Generalization clips (first 179 frames, or the whole sequence if shorter).
+         "eth-bahnhof": ("ETH-Bahnhof", 14, 179), "eth-sunnyday": ("ETH-Sunnyday", 14, 179),
+         "eth-pedcross2": ("ETH-Pedcross2", 14, 179), "kitti-17": ("KITTI-17", 10, 145),
+         "adl-rundle-6": ("ADL-Rundle-6", 30, 179), "venice-2": ("Venice-2", 30, 179),
+         "tud-campus": ("TUD-Campus", 25, 71)}
 
 def fetch(spec):
     request = Request(URL, headers={"Range": "bytes=" + spec})
@@ -24,7 +29,7 @@ def fetch(spec):
             raise RuntimeError("Incomplete HTTP range")
         return data
 
-def prepare(clip, temp):
+def prepare(clip, temp, local=False):
     seq, fps, count = CLIPS[clip]
     archive = temp / "archive.zip"
     tail = fetch("-65536")
@@ -66,6 +71,20 @@ def prepare(clip, temp):
     for name in ("reference.y4m","gt.txt"):
         with (temp/name).open("rb") as source:
             hashes[name] = hashlib.file_digest(source,"sha256").hexdigest()
+    if local:
+        # Another FFmpeg build may decode the JPEGs with different rounding: keep the
+        # frames, record the local hashes separately, and leave source.json untouched.
+        published = out/"source.json"
+        if published.exists():
+            if hashes["gt.txt"] != json.loads(published.read_text())["sha256"]["gt.txt"]:
+                raise ValueError("Ground truth differs from the published source")
+        else:
+            published.write_text(json.dumps(dict(sequence=seq, first_frame=1, last_frame=count, fps=fps,
+                                                 source_zip=URL, sha256={"gt.txt": hashes["gt.txt"]}), indent=2)+"\n")
+        for name in hashes:
+            (temp/name).replace(out/name)
+        (out/"local.json").write_text(json.dumps(dict(sha256=hashes),indent=2)+"\n")
+        return
     if clip == "tud" and hashes["reference.y4m"] != "4ec1c84205f5e1a9578cb8155afda3de8f19dc37e0f16eae2e5f028ce5672c94":
         raise ValueError("TUD reference differs from the pilot")
     for name in hashes:
@@ -76,7 +95,10 @@ def prepare(clip, temp):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("clips", nargs="*", default=list(CLIPS))
+    parser.add_argument("--local", action="store_true",
+                        help="accept a Y4M that differs only by this machine's JPEG decoding; hashes go to local.json")
+    opts = parser.parse_args()
     (ROOT/"inputs").mkdir(parents=True, exist_ok=True)
-    for clip in parser.parse_args().clips:
+    for clip in opts.clips:
         with TemporaryDirectory(dir=ROOT/"inputs") as tmp:
-            prepare(clip, Path(tmp))
+            prepare(clip, Path(tmp), opts.local)

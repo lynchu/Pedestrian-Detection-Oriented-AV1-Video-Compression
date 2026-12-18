@@ -1,0 +1,10 @@
+{
+  "sequence": "TUD-Campus",
+  "first_frame": 1,
+  "last_frame": 71,
+  "fps": 25,
+  "source_zip": "https://motchallenge.net/data/2DMOT2015.zip",
+  "sha256": {
+    "gt.txt": "6ea5c56dffa72db2d286bf3c4593465583bfe43e9ecaa110001ccce2c4d10e39"
+  }
+}

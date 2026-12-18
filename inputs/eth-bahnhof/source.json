@@ -1,0 +1,10 @@
+{
+  "sequence": "ETH-Bahnhof",
+  "first_frame": 1,
+  "last_frame": 179,
+  "fps": 14,
+  "source_zip": "https://motchallenge.net/data/2DMOT2015.zip",
+  "sha256": {
+    "gt.txt": "6d55f1a05155cf8ac54885760b40438660c02c8aa809cd31c45eae6746b98e25"
+  }
+}

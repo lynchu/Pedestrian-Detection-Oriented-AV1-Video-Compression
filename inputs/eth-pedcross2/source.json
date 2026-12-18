@@ -1,0 +1,10 @@
+{
+  "sequence": "ETH-Pedcross2",
+  "first_frame": 1,
+  "last_frame": 179,
+  "fps": 14,
+  "source_zip": "https://motchallenge.net/data/2DMOT2015.zip",
+  "sha256": {
+    "gt.txt": "e5af6a5ec2a088080b6367ae043866b19c42638c6475fa54e02259867449555c"
+  }
+}

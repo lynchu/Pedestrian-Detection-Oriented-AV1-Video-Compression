@@ -1,0 +1,10 @@
+{
+  "sequence": "KITTI-17",
+  "first_frame": 1,
+  "last_frame": 145,
+  "fps": 10,
+  "source_zip": "https://motchallenge.net/data/2DMOT2015.zip",
+  "sha256": {
+    "gt.txt": "2ce74cd1b86b43efc71705ab8962223197e7abf0307bd230527f0cb3f3d5fef3"
+  }
+}

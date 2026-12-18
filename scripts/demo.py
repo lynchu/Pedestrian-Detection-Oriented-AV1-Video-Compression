@@ -24,7 +24,7 @@ def records(path):
 
 
 def segment(clip, destination):
-    run, source = ROOT / "runs" / clip, ROOT / "inputs" / clip / "reference.y4m"
+    run, source = ROOT / "results" / "schedules" / "runs" / clip, ROOT / "inputs" / clip / "reference.y4m"
     schedule = records(run / "adaptive.trace.jsonl")
     decoded = [records(run / (name + "-44.boxes.jsonl")) for name in ("base", "adaptive")]
     probe = subprocess.check_output(["ffprobe","-v","error","-show_entries","stream=width,height,r_frame_rate","-of","json",source])

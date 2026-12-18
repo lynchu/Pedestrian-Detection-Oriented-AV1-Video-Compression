@@ -4,7 +4,7 @@ import csv
 
 
 ROOT = Path(__file__).resolve().parents[1]
-RESULTS = ROOT/"results"
+RESULTS = ROOT/"results"/"schedules"
 
 def read(path):
     with path.open(newline="") as f:
@@ -18,7 +18,7 @@ def write(path, rows):
 
 def operating_points():
     combined = []
-    tasks = {clip: {r["stream"]:r for r in read(ROOT/"runs"/clip/"task_metrics.csv")} for clip in ("tud","pets")}
+    tasks = {clip: {r["stream"]:r for r in read(RESULTS/"runs"/clip/"task_metrics.csv")} for clip in ("tud","pets")}
     for c in read(RESULTS/"codec.csv"):
         clip, mode, level = c["clip"], c["method"], c["level"]
         row = tasks[clip][f"{mode}-{level}"]

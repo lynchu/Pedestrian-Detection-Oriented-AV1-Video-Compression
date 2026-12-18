@@ -1,0 +1,23 @@
+# Project environment, created as a prefix env in ./.venv:
+#   micromamba create -y -p ./.venv -f environment.yml
+# Same tool versions on Windows, Linux and macOS (conda-forge builds).
+channels:
+  - conda-forge
+dependencies:
+  - python=3.12
+  - ffmpeg=8.0.1
+  - svt-av1=4.0.1
+  - pkg-config
+  - pip
+  - pip:
+      # pipeline and experiments
+      - numpy==2.2.6
+      - opencv-python-headless==4.12.0.88
+      - onnxruntime==1.23.2
+      - pillow==12.1.1
+      # C compiler for the live low-delay encoder bridge (experiments/async_latency.py)
+      - ziglang==0.17.1
+      # figures, report and slides (report/)
+      - matplotlib==3.11.2
+      - python-docx==1.2.0
+      - python-pptx==1.0.2

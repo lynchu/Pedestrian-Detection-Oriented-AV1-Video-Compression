@@ -1,0 +1,10 @@
+{
+  "sequence": "Venice-2",
+  "first_frame": 1,
+  "last_frame": 179,
+  "fps": 30,
+  "source_zip": "https://motchallenge.net/data/2DMOT2015.zip",
+  "sha256": {
+    "gt.txt": "fc9e00143cbf51380755e4e35c31d164045e518f058d9fcfeb73b407bef8c3f6"
+  }
+}

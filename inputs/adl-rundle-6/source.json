@@ -1,0 +1,10 @@
+{
+  "sequence": "ADL-Rundle-6",
+  "first_frame": 1,
+  "last_frame": 179,
+  "fps": 30,
+  "source_zip": "https://motchallenge.net/data/2DMOT2015.zip",
+  "sha256": {
+    "gt.txt": "963b1ac0b5cd649633939d61d80e95e31cadb1842c0714b1afc7d197df87bbcc"
+  }
+}

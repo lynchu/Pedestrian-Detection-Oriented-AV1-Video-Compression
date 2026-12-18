@@ -64,7 +64,7 @@ if __name__ == "__main__":
     parser.add_argument("--modes",nargs="+",choices=MODES,default=MODES)
     opts = parser.parse_args()
     for clip in opts.clips:
-        folder = ROOT/"runs"/clip
+        folder = ROOT/"results"/"schedules"/"runs"/clip
         folder.mkdir(parents=True,exist_ok=True)
         for mode in MODES:
             if mode in opts.modes:
